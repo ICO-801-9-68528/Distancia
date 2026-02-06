@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Cálculo de Distancia</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; padding: 20px; }
+        .formula { font-size: 1.2em; background: #f0f0f0; padding: 10px; display: inline-block; }
+        .resultado { color: blue; font-weight: bold; font-size: 1.5em; margin-top: 20px; }
+        .form-group { margin: 10px 0; }
+    </style>
+</head>
+<body>
+    <h1>Distancia entre dos puntos</h1>
+
+    {% from 'macros.html' import input_coordenada %}
+
+    <div class="formula">
+        Fórmula: d = √((x₂ - x₁)² + (y₂ - y₁)²)
+    </div>
+
+    <form method="POST">
+        <h3>Punto 1</h3>
+        {{ input_coordenada('x1', x1, 'X1') }}
+        {{ input_coordenada('y1', y1, 'Y1') }}
+
+        <h3>Punto 2</h3>
+        {{ input_coordenada('x2', x2, 'X2') }}
+        {{ input_coordenada('y2', y2, 'Y2') }}
+
+        <br>
+        <button type="submit">Calcular Distancia</button>
+    </form>
+
+    {% if resultado is not none %}
+        <div class="resultado">
+            <p>La distancia es: {{ resultado }}</p>
+            {% if result == 10.0 or resultado == 10 %}
+                <small>(Coincide con el ejemplo del PDF: √100 = 10)</small>
+            {% endif %}
+        </div>
+    {% endif %}
+</body>
+</html>

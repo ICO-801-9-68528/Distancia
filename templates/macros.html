@@ -1,0 +1,6 @@
+{% macro input_coordenada(nombre, valor, label) %}
+    <div class="form-group">
+        <label for="{{ nombre }}">{{ label }}:</label>
+        <input type="number" step="any" name="{{ nombre }}" value="{{ valor }}" required>
+    </div>
+{% endmacro %}
